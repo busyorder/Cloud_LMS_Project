@@ -1,0 +1,7 @@
+POST   /api/auth/login        → AuthController.login
+POST   /api/users/register   → UserController.register
+GET    /api/courses          → CourseController.getCourses
+GET    /api/exams            → ExamController.getExams
+POST   /api/results          → ResultController.saveResult
+
+API Gateway connects frontend requests to EC2 backend services.

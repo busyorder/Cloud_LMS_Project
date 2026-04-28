@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Online Exams - Cloud LMS</title>
+
+<style>
+  * {
+    box-sizing: border-box;
+    font-family: "Inter", "Segoe UI", sans-serif;
+  }
+
+  body {
+    margin: 0;
+    background: #f4f7fb;
+    color: #1e293b;
+  }
+
+  /* NAVBAR */
+  .navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 40px;
+    background: #0f172a;
+    color: white;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+  }
+
+  .navbar h2 {
+    margin: 0;
+    font-weight: 600;
+  }
+
+  .nav-links a {
+    color: #cbd5e1;
+    margin-right: 25px;
+    text-decoration: none;
+    font-weight: 500;
+    transition: 0.2s ease;
+  }
+
+  .nav-links a:hover {
+    color: white;
+  }
+
+  .logout-btn {
+    background: #ef4444;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 8px;
+    color: white;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.2s;
+  }
+
+  .logout-btn:hover {
+    background: #dc2626;
+  }
+
+  /* CONTAINER */
+  .container {
+    max-width: 1000px;
+    margin: 50px auto;
+    padding: 0 20px;
+  }
+
+  .container h3 {
+    font-size: 24px;
+    margin-bottom: 20px;
+  }
+
+  /* ADD BUTTON */
+  .add-btn {
+    background: #22c55e;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 10px;
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+    margin-bottom: 25px;
+    transition: 0.2s ease;
+    display: none;
+  }
+
+  .add-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(34,197,94,0.3);
+  }
+
+  /* TABLE CARD */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+  }
+
+  th {
+    background: #0f172a;
+    color: white;
+    text-align: left;
+    padding: 16px;
+    font-weight: 600;
+  }
+
+  td {
+    padding: 16px;
+    border-bottom: 1px solid #f1f5f9;
+  }
+
+  tr:hover {
+    background: #f8fafc;
+  }
+
+  /* ACTION BUTTONS */
+  .action-btn {
+    background: #3b82f6;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 8px;
+    color: white;
+    cursor: pointer;
+    font-size: 14px;
+    margin-right: 6px;
+    transition: 0.2s;
+  }
+
+  .action-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 12px rgba(59,130,246,0.3);
+  }
+
+  .delete-btn {
+    background: #ef4444;
+  }
+
+  .delete-btn:hover {
+    box-shadow: 0 5px 12px rgba(239,68,68,0.3);
+  }
+
+  /* MODAL */
+  .modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15,23,42,0.6);
+    justify-content: center;
+    align-items: center;
+    backdrop-filter: blur(4px);
+  }
+
+  .modal-content {
+    background: white;
+    width: 420px;
+    padding: 30px;
+    border-radius: 16px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+    animation: fadeIn 0.3s ease;
+  }
+
+  @keyframes fadeIn {
+    from { transform: translateY(-20px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+
+  .modal-content h3 {
+    margin-top: 0;
+    margin-bottom: 20px;
+  }
+
+  .modal-content input,
+  .modal-content select {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 14px;
+    border-radius: 8px;
+    border: 1px solid #cbd5e1;
+    font-size: 14px;
+  }
+
+  .modal-content input:focus,
+  .modal-content select:focus {
+    outline: none;
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 2px rgba(59,130,246,0.2);
+  }
+
+  .close-btn {
+    float: right;
+    cursor: pointer;
+    font-size: 18px;
+    color: #ef4444;
+  }
+
+</style>
+</head>
+
+<body>
+
+<div class="navbar">
+  <h2>☁️ Cloud LMS</h2>
+
+  <div class="nav-links">
+    <a href="dashboard.html">Dashboard</a>
+    <a href="courses.html">Courses</a>
+    <a href="exams.html">Exams</a>
+    <a href="forum.html">Forum</a>
+  </div>
+
+  <div>
+    <span id="userRole"></span>
+    <button class="logout-btn" onclick="logout()">Logout</button>
+  </div>
+</div>
+
+<div class="container">
+  <h3>📘 Online Exams</h3>
+
+  <!-- ADD EXAM BUTTON -->
+  <button id="addExamBtn" class="add-btn" onclick="openAddModal()">➕ Add Exam</button>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Exam</th>
+        <th>Date</th>
+        <th>Duration</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody id="examTable"></tbody>
+  </table>
+</div>
+
+<!-- MODAL -->
+<div id="examModal" class="modal" onclick="closeModal()">
+  <div class="modal-content" onclick="event.stopPropagation()">
+    <span class="close-btn" onclick="closeModal()">✖</span>
+
+    <h3 id="modalTitle">Add Exam</h3>
+
+    <input id="editTitle" placeholder="Exam Title">
+    <input id="editDate" type="date">
+    <input id="editDuration" placeholder="Duration (e.g. 60 mins)">
+    <select id="courseSelect" placeholder="Select Course"></select>
+
+    <button class="action-btn" onclick="saveExam()">Save</button>
+  </div>
+</div>
+
+<script>
+  let user = JSON.parse(localStorage.getItem("user"));
+  let allExams = [];
+  let selectedExamId = null;
+  let mode = "add"; // add | edit
+
+  if (user) {
+    document.getElementById("userRole").innerText = user.role.toUpperCase();
+
+    if (user.role === "teacher") {
+      document.getElementById("addExamBtn").style.display = "inline-block";
+    }
+  }
+
+  function logout() {
+    localStorage.removeItem("user");
+    window.location.href = "index.html";
+  }
+
+function loadExams() {
+  fetch("/api/exams")
+    .then(res => {
+      if (!res.ok) throw new Error("Failed to load exams");
+      return res.json();
+    })
+    .then(data => {
+      // ⚠ Your backend uses name, not title
+      allExams = data.map(e => ({
+        id: e.id,
+        title: e.name,
+        date: e.date,
+        duration: e.duration
+      }));
+
+      renderExams();
+    })
+    .catch(err => {
+      console.error(err);
+      alert("Failed to load exams from server");
+    });
+}
+
+loadExams();
+loadCourses();
+
+function loadCourses() {
+  fetch("/api/courses")
+    .then(res => {
+      if (!res.ok) throw new Error("Failed to load courses");
+      return res.json();
+    })
+    .then(data => {
+      const select = document.getElementById("courseSelect");
+      select.innerHTML = "";
+
+      data.forEach(course => {
+        const option = document.createElement("option");
+        option.value = course.id;
+        option.textContent = course.title;
+        select.appendChild(option);
+      });
+    })
+    .catch(err => {
+      console.error(err);
+      alert("Failed to load courses");
+    });
+}
+
+  function renderExams() {
+    const table = document.getElementById("examTable");
+    table.innerHTML = "";
+
+    allExams.forEach(exam => {
+      const tr = document.createElement("tr");
+
+      tr.innerHTML = `
+        <td>${exam.title}</td>
+        <td>${exam.date}</td>
+        <td>${exam.duration}</td>
+        <td>
+          ${
+            user && user.role === "teacher"
+              ? `<button class="action-btn" onclick="editExam(${exam.id})">Edit</button>
+                 <button class="action-btn delete-btn" onclick="deleteExam(${exam.id})">Delete</button>`
+              : `<span>View Only</span>`
+          }
+        </td>
+      `;
+
+      table.appendChild(tr);
+    });
+  }
+
+  // 🔹 OPEN ADD MODAL
+  function openAddModal() {
+    mode = "add";
+    modalTitle.innerText = "Add Exam";
+    editTitle.value = "";
+    editDate.value = "";
+    editDuration.value = "";
+    examModal.style.display = "flex";
+  }
+
+  // 🔹 EDIT EXAM
+  function editExam(id) {
+    const exam = allExams.find(e => e.id === id);
+    if (!exam) return;
+
+    selectedExamId = id;
+    mode = "edit";
+
+    modalTitle.innerText = "Edit Exam";
+    editTitle.value = exam.title;
+    editDate.value = exam.date;
+    editDuration.value = exam.duration;
+
+    examModal.style.display = "flex";
+  }
+
+  // 🔹 SAVE (ADD or EDIT)
+  function saveExam() {
+  const title = editTitle.value.trim();
+  const date = editDate.value;
+  const duration = editDuration.value.trim();
+
+  if (!title || !date || !duration) {
+    alert("Please fill all fields");
+    return;
+  }
+
+  const examData = {
+    name: title,
+    date: date,
+    duration: duration,
+    courseId: Number(document.getElementById("courseSelect").value)
+  };
+
+  if (mode === "add") {
+
+    fetch("/api/exams", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(examData)
+    })
+    .then(res => {
+      if (!res.ok) throw new Error("Add failed");
+      return loadExams();
+    })
+    .then(() => {
+      alert("Exam added successfully!");
+      closeModal();
+    })
+    .catch(err => {
+      console.error(err);
+      alert("Failed to add exam");
+    });
+  }
+
+  if (!document.getElementById("courseSelect").value) {
+  alert("Please select a course");
+  return;
+}
+
+  if (mode === "edit") {
+
+    fetch(`/api/exams/${selectedExamId}`, {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(examData)
+    })
+    .then(res => {
+      if (!res.ok) throw new Error("Update failed");
+      return loadExams();
+    })
+    .then(() => {
+      alert("Exam updated successfully!");
+      closeModal();
+    })
+    .catch(err => {
+      console.error(err);
+      alert("Failed to update exam");
+    });
+  }
+}
+
+  function deleteExam(id) {
+  if (!confirm("Delete this exam?")) return;
+
+  fetch(`/api/exams/${id}`, {
+    method: "DELETE"
+  })
+  .then(res => {
+    if (!res.ok) throw new Error("Delete failed");
+    return loadExams();
+  })
+  .then(() => {
+    alert("Exam deleted!");
+  })
+  .catch(err => {
+    console.error(err);
+    alert("Failed to delete exam");
+  });
+}
+  function closeModal() {
+    examModal.style.display = "none";
+  }
+</script>
+
+</body>
+</html>

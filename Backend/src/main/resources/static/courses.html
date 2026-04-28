@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>My Courses - Cloud LMS</title>
+
+ <style>
+  * {
+    box-sizing: border-box;
+    font-family: "Inter", "Segoe UI", sans-serif;
+  }
+
+  body {
+    margin: 0;
+    background: #f4f7fb;
+    color: #1e293b;
+  }
+
+  /* ================= NAVBAR ================= */
+  .navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 40px;
+    background: #0f172a;
+    color: white;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+  }
+
+  .nav-links a {
+    color: #cbd5e1;
+    margin-right: 25px;
+    text-decoration: none;
+    font-weight: 500;
+    transition: 0.2s ease;
+  }
+
+  .nav-links a:hover {
+    color: white;
+  }
+
+  .role-badge {
+    background: #1e293b;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .logout-btn {
+    background: #ef4444;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 8px;
+    color: white;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.2s;
+  }
+
+  .logout-btn:hover {
+    background: #dc2626;
+  }
+
+  /* ================= CONTAINER ================= */
+  .container {
+    max-width: 1200px;
+    margin: 50px auto;
+    padding: 0 20px;
+  }
+
+  /* ================= ADD COURSE PANEL ================= */
+  #addCoursePanel {
+    background: white;
+    padding: 25px;
+    border-radius: 18px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.05);
+    margin-bottom: 40px;
+  }
+
+  #addCoursePanel h3 {
+    margin-top: 0;
+    margin-bottom: 20px;
+  }
+
+  #addCoursePanel input,
+  #addCoursePanel textarea {
+    width: 100%;
+    margin-bottom: 12px;
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px solid #cbd5e1;
+    font-size: 14px;
+    transition: 0.2s;
+  }
+
+  #addCoursePanel input:focus,
+  #addCoursePanel textarea:focus {
+    outline: none;
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 2px rgba(59,130,246,0.2);
+  }
+
+  #addCoursePanel button {
+    background: #3b82f6;
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.2s;
+  }
+
+  #addCoursePanel button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(59,130,246,0.3);
+  }
+
+  .file-input {
+    border: 1px dashed #cbd5e1;
+    padding: 14px;
+    border-radius: 10px;
+    margin-bottom: 15px;
+    background: #f8fafc;
+  }
+
+  /* ================= CARD GRID ================= */
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+  }
+
+  .course-card {
+    background: white;
+    border-radius: 18px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.05);
+    overflow: hidden;
+    transition: 0.3s ease;
+  }
+
+  .course-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 45px rgba(0,0,0,0.08);
+  }
+
+  .course-image {
+    height: 140px;
+    background: #1e293b;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: 600;
+    font-size: 18px;
+  }
+
+  .course-content {
+    padding: 20px;
+  }
+
+  .course-title {
+    font-size: 17px;
+    font-weight: 600;
+  }
+
+  .course-teacher {
+    font-size: 13px;
+    color: #64748b;
+    margin: 6px 0;
+  }
+
+  .course-desc {
+    font-size: 14px;
+    color: #475569;
+    margin: 10px 0;
+    min-height: 50px;
+  }
+
+  .details-btn {
+    background: #3b82f6;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 8px;
+    color: white;
+    cursor: pointer;
+    font-size: 14px;
+    transition: 0.2s;
+  }
+
+  .details-btn:hover {
+    box-shadow: 0 6px 15px rgba(59,130,246,0.3);
+  }
+
+  /* ================= MODAL ================= */
+  .modal {
+    display: none;
+    position: absolute;      /* FULL SCREEN OVERLAY */
+    inset: 0;
+    margin-top: 350px;
+    display: flex;        /* REAL CENTERING */
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modal-content {
+    position: relative;   /* Anchor for close button */
+    background: white;
+    width: 520px;
+    max-width: 95%;
+    padding: 40px 30px 30px 30px;
+    border-radius: 20px;
+    box-shadow: 0 30px 60px rgba(0,0,0,0.2);
+    animation: fadeIn 0.3s ease;
+}
+
+.close-btn {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    cursor: pointer;
+    font-size: 18px;
+    color: #ef4444;
+    transition: 0.2s;
+}
+
+.close-btn:hover {
+    transform: scale(1.2);
+}
+
+  #downloadBtn {
+    background: #22c55e;
+    color: white;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-top: 10px;
+  }
+
+  .teacher-actions {
+    margin-top: 20px;
+  }
+
+  .teacher-actions button {
+    background: #3b82f6;
+    color: white;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-right: 10px;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+</style>
+</head>
+
+<body>
+
+<!-- 🔹 NAVBAR -->
+<div class="navbar">
+  <h2>☁️ Cloud LMS</h2>
+
+  <div class="nav-links">
+    <a href="dashboard.html">Dashboard</a>
+    <a href="courses.html">Courses</a>
+    <a href="exams.html">Exams</a>
+    <a href="forum.html">Forum</a>
+  </div>
+
+  <div class="user-box">
+    <span id="userRole" class="role-badge"></span>
+    <button class="logout-btn" onclick="logout()">Logout</button>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- 🔹 TEACHER ADD COURSE PANEL -->
+  <div id="addCoursePanel" style="display:none;">
+    <h3>➕ Add New Course</h3>
+
+    <input id="newTitle" placeholder="Course Title">
+    <input id="newTeacher" placeholder="Instructor Name">
+    <textarea id="newDesc" placeholder="Course Description"></textarea>
+
+    <input id="newCategory" placeholder="Category (Cloud / Web / Programming)">
+    <input id="newDuration" placeholder="Duration (e.g., 6 Weeks)">
+    <input id="newLevel" placeholder="Level (Beginner / Intermediate)">
+    <input id="newRating" placeholder="Rating (4.5)">
+    <input id="newStudents" placeholder="Students Enrolled (0)">
+    <input type="date" id="newStartDate">
+      
+    <!-- 🔹 FILE UPLOAD -->
+    <div class="file-input">
+      <label class="file-label">📂 Upload Course Material (PDF / Video / Image)</label>
+      <input type="file" id="newFile">
+    </div>
+
+    <button onclick="saveCourse()">Save Course</button>
+    <hr>
+  </div>
+
+  <!-- 🔹 COURSE LIST -->
+  <div id="courseList" class="card-grid"></div>
+
+</div>
+
+<!-- 🔹 COURSE DETAILS MODAL -->
+<div id="courseModal" class="modal" onclick="closeModal()">
+  <div class="modal-content" onclick="event.stopPropagation()">
+    <span class="close-btn" onclick="closeModal()">✖</span>
+
+    <h2 id="detailTitle"></h2>
+
+    <p><b>Instructor:</b> <span id="detailTeacher"></span></p>
+    <p><b>Description:</b> <span id="detailDesc"></span></p>
+
+    <p><b>Category:</b> <span id="detailCategory"></span></p>
+    <p><b>Duration:</b> <span id="detailDuration"></span></p>
+    <p><b>Level:</b> <span id="detailLevel"></span></p>
+    <p><b>Rating:</b> ⭐ <span id="detailRating"></span></p>
+    <p><b>Students Enrolled:</b> <span id="detailStudents"></span></p>
+    <p><b>Start Date:</b> <span id="detailStart"></span></p>
+
+     <!-- 🔹 FILE INFO -->
+        <p><b>Course File:</b> <span id="detailFile"></span></p>
+
+
+      <button id="downloadBtn" style="display:none;"
+              onclick="downloadFile()">
+        ⬇ Download File
+      </button>
+
+
+    <hr>
+    <h4>📘 Course Content</h4>
+    <ul>
+      <li>Recorded Lectures</li>
+      <li>Live Sessions</li>
+      <li>Assignments & Quizzes</li>
+      <li>Final Project Submission</li>
+    </ul>
+
+    <h4>☁️ Project Stack</h4>
+    <p>Spring Boot • REST APIs • AWS RDS • Frontend (HTML, CSS, JS)</p>
+
+    <div id="teacherActions" class="teacher-actions">
+      <button onclick="editCourse()">Edit Course</button>
+      <button onclick="deleteCourse()">Delete Course</button>
+      <button onclick="addLesson()">Add Lesson</button>
+    </div>
+  </div>
+</div>
+
+<script src="../js/course.js"></script>
+
+</body>
+</html> 

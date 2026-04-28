@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Cloud LMS - Dashboard</title>
+
+  <style>
+  :root {
+    --primary: #4f46e5;
+    --secondary: #06b6d4;
+    --dark: #0f172a;
+    --light: #f8fafc;
+    --gray: #94a3b8;
+  }
+
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", sans-serif;
+  }
+
+  body {
+    background: linear-gradient(135deg, #e0e7ff, #f0f9ff);
+    color: var(--dark);
+    min-height: 100vh;
+    animation: fadeIn 0.8s ease-in-out;
+  }
+
+  /* ===== NAVBAR ===== */
+  .navbar {
+    background: linear-gradient(135deg, #4f46e5, #06b6d4);
+    padding: 16px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: white;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .nav-right {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+  }
+
+  .role-badge {
+    background: rgba(255,255,255,0.2);
+    color: white;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 14px;
+    backdrop-filter: blur(5px);
+  }
+
+   .logout-btn {
+      background: white;
+      color: #4facfe;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .logout-btn:hover {
+      background: #e6f2ff;
+    }
+
+  /* ===== CONTAINER ===== */
+  .container {
+    max-width: 1200px;
+    margin: auto;
+    padding: 20px;
+  }
+
+  /* ===== WELCOME BOX ===== */
+  .welcome-box {
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(10px);
+    padding: 28px 30px;
+    border-radius: 20px;
+    margin-bottom: 30px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.1);
+    border-left: 6px solid #4f46e5;
+  }
+
+  .welcome-box h2 {
+    margin-bottom: 8px;
+    color: #312e81;
+    font-size: 26px;
+  }
+
+  .welcome-box p {
+    color: #475569;
+    font-size: 15px;
+  }
+
+  /* ===== PROJECT INFO ===== */
+  .project-box {
+    background: linear-gradient(135deg, #eef2ff, #ecfeff);
+    padding: 28px 32px;
+    border-radius: 22px;
+    margin-bottom: 40px;
+    box-shadow: 0 14px 35px rgba(0,0,0,0.12);
+    border-left: 6px solid #06b6d4;
+  }
+
+  .project-box h3 {
+    margin-bottom: 12px;
+    font-size: 22px;
+    color: #1e3a8a;
+  }
+
+  .project-box p {
+    line-height: 1.6;
+    color: #334155;
+    font-size: 15px;
+  }
+
+  /* ===== INFO GRID ===== */
+  .info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 30px;
+    margin-bottom: 50px;
+  }
+
+  .info-card {
+    background: rgba(255,255,255,0.95);
+    padding: 26px;
+    border-radius: 22px;
+    box-shadow: 0 14px 35px rgba(0,0,0,0.15);
+    transition: 0.4s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .info-card::before {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 5px;
+    top: 0;
+    left: 0;
+    background: linear-gradient(135deg, #4f46e5, #06b6d4);
+  }
+
+  .info-card:hover {
+    transform: translateY(-12px) scale(1.02);
+    box-shadow: 0 28px 60px rgba(79,70,229,0.35);
+  }
+
+  .status.green {
+    color: #16a34a;
+    font-weight: 700;
+  }
+
+  /* ===== FEATURE CARDS ===== */
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px,1fr));
+    gap: 30px;
+  }
+
+  .card {
+    background: linear-gradient(135deg, #ffffff, #f8fafc);
+    padding: 28px;
+    border-radius: 20px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.12);
+    transition: 0.4s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .card::after {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 5px;
+    bottom: 0;
+    left: 0;
+    background: linear-gradient(135deg, #4f46e5, #06b6d4);
+  }
+
+  .card:hover {
+    transform: translateY(-12px);
+    box-shadow: 0 25px 50px rgba(79,70,229,0.35);
+  }
+
+  .link-btn {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 10px 22px;
+    background: linear-gradient(135deg, #4f46e5, #06b6d4);
+    color: white;
+    border-radius: 25px;
+    text-decoration: none;
+    font-weight: 500;
+  }
+
+  /* ===== FOOTER ===== */
+  .footer {
+    background: linear-gradient(135deg, #4f46e5, #06b6d4);
+    padding: 18px;
+    text-align: center;
+    margin-top: 50px;
+    color: white;
+    border-radius: 20px 20px 0 0;
+  }
+
+  /* ===== ANIMATION ===== */
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  </style>
+</head>
+
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<div class="navbar">
+  <h2>☁️ Cloud LMS</h2>
+  <div class="nav-right">
+    <span id="userRole" class="role-badge"></span>
+    <button class="logout-btn" onclick="logout()">Logout</button>
+  </div>
+</div>
+
+<div class="container">
+
+  <div class="welcome-box">
+    <h2>Welcome, <span id="userName"></span> 👋</h2>
+    <p>You are logged in as <strong><span id="userRoleText"></span></strong></p>
+  </div>
+
+  <div class="project-box">
+    <h3>📘 Project Information</h3>
+    <p><strong>Cloud LMS</strong> is a Cloud-Based Learning Management System developed as a PG Main Project.</p>
+    <p>Using <strong>Spring Boot, REST APIs, and AWS RDS Cloud Database</strong>.</p>
+  </div>
+
+  <div class="info-grid">
+    <div class="info-card">
+      <h4>👤 Profile</h4>
+      <p>Email: <span id="userEmail"></span></p>
+      <p>Role: <span id="userRoleProfile"></span></p>
+    </div>
+
+    <div class="info-card">
+      <h4>☁️ Cloud Status</h4>
+      <p>AWS RDS: <span class="status green">Connected</span></p>
+      <p>Backend: <span class="status green">Running</span></p>
+    </div>
+
+    <div class="info-card">
+      <h4>📊 Learning Progress</h4>
+      <p>Courses Enrolled: <strong id="courseCount"></strong></p>
+      <p>Exams Available: <strong id="examCount"></strong></p>
+    </div>
+  </div>
+
+  <div class="card-grid">
+    <div class="card">
+      <h4>📚 Courses</h4>
+      <a href="courses.html" class="link-btn">Open</a>
+    </div>
+
+    <div class="card">
+      <h4>📝 Exams</h4>
+      <a href="exams.html" class="link-btn">Open</a>
+    </div>
+
+    <div class="card">
+      <h4>💬 Forum</h4>
+      <a href="forum.html" class="link-btn">Open</a>
+    </div>
+  </div>
+
+</div>
+
+<footer class="footer">
+  <p>© 2026 Cloud LMS | PG Main Project</p>
+</footer>
+<script src="../js/dashboard.js"></script>
+</body>
+</html>

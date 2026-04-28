@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Discussion Forum - Cloud LMS</title>
+
+  <style>
+  * {
+    box-sizing: border-box;
+    font-family: "Inter", "Segoe UI", sans-serif;
+  }
+
+  body {
+    margin: 0;
+    background: #f4f7fb;
+    color: #1e293b;
+  }
+
+  /* ================= NAVBAR ================= */
+  .navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 40px;
+    background: #0f172a;
+    color: white;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+  }
+
+  .navbar h2 {
+    margin: 0;
+    font-weight: 600;
+  }
+
+  .nav-links a {
+    color: #cbd5e1;
+    margin-right: 25px;
+    text-decoration: none;
+    font-weight: 500;
+    transition: 0.2s ease;
+  }
+
+  .nav-links a:hover {
+    color: white;
+  }
+
+  .logout-btn {
+    background: #ef4444;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 8px;
+    color: white;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.2s;
+  }
+
+  .logout-btn:hover {
+    background: #dc2626;
+  }
+
+  /* ================= CONTAINER ================= */
+  .container {
+    max-width: 900px;
+    margin: 50px auto;
+    padding: 0 20px;
+  }
+
+  h3 {
+    font-size: 24px;
+    margin-bottom: 25px;
+  }
+
+  /* ================= ASK BOX ================= */
+  .ask-box {
+    background: white;
+    padding: 20px;
+    border-radius: 16px;
+    margin-bottom: 30px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+  }
+
+  .ask-box input {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 12px;
+    border-radius: 10px;
+    border: 1px solid #cbd5e1;
+    font-size: 14px;
+    transition: 0.2s;
+  }
+
+  .ask-box input:focus {
+    outline: none;
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 2px rgba(59,130,246,0.2);
+  }
+
+  .ask-box button {
+    background: #3b82f6;
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.2s ease;
+  }
+
+  .ask-box button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(59,130,246,0.3);
+  }
+
+  /* ================= POSTS ================= */
+  .post {
+    background: white;
+    padding: 20px;
+    border-radius: 16px;
+    margin-bottom: 20px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+    transition: 0.2s;
+  }
+
+  .post:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 35px rgba(0,0,0,0.08);
+  }
+
+  .post h4 {
+    margin: 0 0 6px;
+    font-size: 16px;
+  }
+
+  .post small {
+    color: #64748b;
+    font-size: 13px;
+  }
+
+  .action-btn {
+    background: #3b82f6;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 8px;
+    color: white;
+    cursor: pointer;
+    font-size: 13px;
+    margin-top: 8px;
+    margin-right: 5px;
+    transition: 0.2s;
+  }
+
+  .action-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 12px rgba(59,130,246,0.3);
+  }
+
+  .delete-btn {
+    background: #ef4444;
+  }
+
+  .delete-btn:hover {
+    box-shadow: 0 5px 12px rgba(239,68,68,0.3);
+  }
+
+  /* ================= REPLIES ================= */
+  .reply-box {
+    margin-top: 15px;
+    padding-left: 20px;
+    border-left: 3px solid #e2e8f0;
+  }
+
+  .reply {
+    background: #f8fafc;
+    padding: 10px 12px;
+    border-radius: 10px;
+    margin-bottom: 8px;
+    font-size: 14px;
+  }
+
+  .reply b {
+    color: #1e293b;
+  }
+
+  .reply-input {
+    width: 100%;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #cbd5e1;
+    margin-top: 10px;
+    font-size: 14px;
+  }
+
+  .reply-input:focus {
+    outline: none;
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 2px rgba(59,130,246,0.2);
+  }
+</style>
+</head>
+
+<body>
+
+<div class="navbar">
+  <h2>☁️ Cloud LMS</h2>
+
+  <div class="nav-links">
+    <a href="dashboard.html">Dashboard</a>
+    <a href="courses.html">Courses</a>
+    <a href="exams.html">Exams</a>
+    <a href="forum.html">Forum</a>
+  </div>
+
+  <div>
+    <span id="userRole"></span>
+    <button class="logout-btn" onclick="logout()">Logout</button>
+  </div>
+</div>
+
+<div class="container">
+
+  <h3>💬 Discussion Forum</h3>
+
+  <!-- ASK QUESTION -->
+  <div class="ask-box">
+    <input id="questionInput" placeholder="Ask a question...">
+    <button onclick="postQuestion()">Post Question</button>
+  </div>
+
+  <!-- POSTS -->
+  <div id="forumList"></div>
+
+</div>
+
+<script>
+  let user = JSON.parse(localStorage.getItem("user"));
+  let forumPosts = JSON.parse(localStorage.getItem("forumPosts")) || [];
+
+  if (user) {
+    document.getElementById("userRole").innerText = user.role.toUpperCase();
+  }
+
+  function logout() {
+    localStorage.removeItem("user");
+    window.location.href = "index.html";
+  }
+
+  renderForum();
+
+  // 🔹 POST QUESTION
+  function postQuestion() {
+    const text = questionInput.value.trim();
+    if (!text) {
+      alert("Please enter a question");
+      return;
+    }
+
+    const post = {
+      id: Date.now(),
+      text,
+      author: user ? user.name : "Guest",
+      replies: []
+    };
+
+    forumPosts.unshift(post);
+    localStorage.setItem("forumPosts", JSON.stringify(forumPosts));
+
+    questionInput.value = "";
+    renderForum();
+  }
+
+  // 🔹 POST REPLY
+  function postReply(postId, inputId) {
+    const replyText = document.getElementById(inputId).value.trim();
+    if (!replyText) return;
+
+    const post = forumPosts.find(p => p.id === postId);
+    if (!post) return;
+
+    post.replies.push({
+      text: replyText,
+      author: user ? user.name : "Guest"
+    });
+
+    localStorage.setItem("forumPosts", JSON.stringify(forumPosts));
+    renderForum();
+  }
+
+  // 🔹 DELETE QUESTION (TEACHER ONLY)
+  function deletePost(postId) {
+    if (!user || user.role !== "teacher") {
+      alert("Only teachers can delete posts");
+      return;
+    }
+
+    if (!confirm("Delete this question?")) return;
+
+    forumPosts = forumPosts.filter(p => p.id !== postId);
+    localStorage.setItem("forumPosts", JSON.stringify(forumPosts));
+    renderForum();
+  }
+
+  // 🔹 RENDER FORUM
+  function renderForum() {
+    const list = document.getElementById("forumList");
+    list.innerHTML = "";
+
+    if (forumPosts.length === 0) {
+      list.innerHTML = "<p style='color:#666;'>No questions yet.</p>";
+      return;
+    }
+
+    forumPosts.forEach(post => {
+      const div = document.createElement("div");
+      div.className = "post";
+
+      div.innerHTML = `
+        <h4>${post.text}</h4>
+        <small>Posted by ${post.author}</small>
+
+        ${
+          user && user.role === "teacher"
+            ? `<button class="action-btn delete-btn" onclick="deletePost(${post.id})">Delete</button>`
+            : ""
+        }
+
+        <div class="reply-box">
+          ${
+            post.replies.map(r => `
+              <div class="reply">
+                <b>${r.author}:</b> ${r.text}
+              </div>
+            `).join("")
+          }
+
+          <input id="reply-${post.id}" class="reply-input" placeholder="Write a reply...">
+          <button class="action-btn" onclick="postReply(${post.id}, 'reply-${post.id}')">
+            Reply
+          </button>
+        </div>
+      `;
+
+      list.appendChild(div);
+    });
+  }
+</script>
+
+</body>
+</html>

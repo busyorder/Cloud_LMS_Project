@@ -1,0 +1,12 @@
+Step 1: Create CloudFront Distribution
+- Origin: S3 Bucket (cloudlms-bucket)
+- Viewer Protocol Policy: Redirect HTTP to HTTPS
+
+Step 2: Enable Caching
+- Cache videos and PDF notes
+- Reduce server load
+- Improve global performance
+
+Step 3: Access Content
+Use CloudFront URL to stream videos faster:
+https://d123abcd.cloudfront.net/video1.mp4

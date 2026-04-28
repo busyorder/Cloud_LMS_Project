@@ -1,0 +1,20 @@
+Step 1: Launch EC2 Instance
+- AMI: Amazon Linux 2
+- Instance Type: t2.micro
+- Security Group: Allow ports 22 (SSH), 8080 (Spring Boot), 80 (HTTP)
+
+Step 2: Connect to EC2
+ssh -i key.pem ec2-user@<EC2-PUBLIC-IP>
+
+Step 3: Install Java & Maven
+sudo yum install java-17-amazon-corretto -y
+sudo yum install maven -y
+
+Step 4: Upload Project
+scp -i key.pem cloudlms.jar ec2-user@<EC2-IP>:/home/ec2-user/
+
+Step 5: Run Application
+java -jar cloudlms.jar
+
+Backend will run at:
+http://<EC2-IP>:8080
